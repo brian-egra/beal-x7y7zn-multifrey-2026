@@ -1,0 +1,24 @@
+=== Lean Version ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== Forbidden Token Audit ===
+ZERO_FORBIDDEN_TOKENS
+=== Kernel Compilation & Axiom Audit (-DwarningAsError=true) ===
+'BealX7Y7ZnMultiFrey.both_syzygies_units_and_identities' does not depend on any axioms
+'BealX7Y7ZnMultiFrey.exact_both_unit_syzygies_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealX7Y7ZnMultiFrey.exact_cyclotomic_product_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealX7Y7ZnMultiFrey.universal_e1_tate_step5_kodaira_IV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealX7Y7ZnMultiFrey.universal_e2_tate_step4_kodaira_III' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealX7Y7ZnMultiFrey.dihedral_local_irreducibility_and_no_fixed_vec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealX7Y7ZnMultiFrey.sl2_f3_and_inertia_orders_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealX7Y7ZnMultiFrey.level_lowering_prime_conditions' depends on axioms: [propext, Quot.sound]
+'BealX7Y7ZnMultiFrey.e2_modP7_universal_good_and_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealX7Y7ZnMultiFrey.e2_modP3_universal_traces_and_mult' depends on axioms: [propext]
+'BealX7Y7ZnMultiFrey.e2_annihilator_kills_3_not_dvd_ab' depends on axioms: [propext, Quot.sound]
+'BealX7Y7ZnMultiFrey.e1_modP5_good_and_kills_5_not_dvd_ab' depends on axioms: [propext, Quot.sound]
+'BealX7Y7ZnMultiFrey.split_prime_43_kills_all_primes_ge_5' depends on axioms: [propext]
+'BealX7Y7ZnMultiFrey.universal_height_and_power_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=38.32s
+EXIT_CODE=0
+ALL_14_THEOREMS_VERIFIED

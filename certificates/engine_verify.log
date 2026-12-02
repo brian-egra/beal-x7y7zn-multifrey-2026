@@ -1,0 +1,22 @@
+  Exact integer T_p7   (Nm=  7): sym=0, comm_SN=0, comm_Wq2=0, tr=0
+  Exact integer T_p13a (Nm= 13): sym=0, comm_SN=0, comm_Wq2=0, tr=0
+  Exact integer T_p13b (Nm= 13): sym=0, comm_SN=0, comm_Wq2=0, tr=0
+  Exact integer T_p13c (Nm= 13): sym=0, comm_SN=0, comm_Wq2=0, tr=0
+  Exact integer T_p3   (Nm= 27): sym=0, comm_SN=0, comm_Wq2=0, tr=192
+  Exact integer T_p29a (Nm= 29): sym=0, comm_SN=0, comm_Wq2=0, tr=0
+  Exact integer T_p41a (Nm= 41): sym=0, comm_SN=0, comm_Wq2=0, tr=0
+  Exact integer T_p5   (Nm=125): sym=0, comm_SN=0, comm_Wq2=0, tr=288
+EXACT INTEGER PAIRWISE COMMUTATION ACROSS ALL 8 OPERATORS = 0!
+
+=== EXACT RATIONAL SPECTRUM (ZERO FLOATS; INCLUDING T_{p5} Nm=125 AND W_{q2}) ===
+Lvl   Mult | a(p7) a(p3)  a(p5) | a(p13a,b,c)     a(p29a) a(p41a) | W_q2 signs
+--------------------------------------------------------------------------------------------
+CONST 1    |     8    28    126 | [14, 14, 14]         30      42 | +1/-0
+q2^2  2    |    -4    -8    -18 | [2, 2, 2]            -6       6 | +1/-1
+q2^3  9    |    -4     8     14 | [-6, -6, -6]          2      -2 | +4/-5
+q2^3  9    |     0     4     -2 | [-2, -2, 6]          -2      -6 | +5/-4
+q2^3  9    |     0     4     -2 | [-2, 6, -2]           6      10 | +5/-4
+q2^3  9    |     0     4     -2 | [6, -2, -2]          -2       2 | +5/-4
+q2^3  9    |     4     0     14 | [2, 2, 2]            -6     -10 | +5/-4
+
+ALL_EXACT_INTEGER_ANNIHILATORS_ZERO (PYTHONOPTIMIZE=1, pure_stdlib_zero_float=True, elapsed=2023ms)

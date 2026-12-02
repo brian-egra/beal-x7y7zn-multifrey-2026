@@ -1,0 +1,556 @@
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Simultaneous Multi-Frey Rigidity and Unconditional 638-Digit Divisibility for x7 + y7 = zn},
+  pdfauthor={Brian Daley},
+  pdfsubject={Number Theory (11D41, 11F41, 11F80, 11G05, 68V20)}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\Nrd}{Nrd}
+\DeclareMathOperator{\Trd}{Trd}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\JL}{JL}
+\DeclareMathOperator{\charpoly}{charpoly}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\level}{level}
+\DeclareMathOperator{\sw}{sw}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAf}{\mathbb{A}}
+\newcommand{\OK}{\mathcal{O}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\qq}{\mathfrak{q}}
+\newcommand{\PID}{\mathcal{P}}
+\newcommand{\NN}{\mathcal{N}}
+\newcommand{\QQf}{\mathfrak{Q}}
+
+\title[Simultaneous Multi-Frey Rigidity and Divisibility for $x^7 + y^7 = z^n$]{%
+Simultaneous Multi-Frey Rigidity, Local Dihedral Irreducibility,\\
+and Unconditional $638$-Digit Divisibility for \texorpdfstring{$x^7 + y^7 = z^n$}{x7 + y7 = zn}}
+
+\author{Brian Daley}
+\address{Egra}
+\email{brian@egra.ai}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D41, 11F41; Secondary 11F80, 11G05, 68V20}
+\keywords{Generalized Fermat equation, Multi-Frey method, Frey elliptic curves, Hilbert modular forms, definite quaternion algebras, local Galois representations, formal verification}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+We establish an unconditional simultaneous multi-Frey rigidity theorem for the open generalized Fermat equation $x^7 + y^7 = z^n$ ($n \ge 2$) over the totally real cubic field $K_7 = \QQ(\zeta_7)^+$, requiring neither Darmon's Big Image Conjecture nor $X_0(4p)(K_7)$ isogeny bounds. Building on Billerey--Chen--Dieulefait--Freitas (\emph{Math.\ Comp.}\ 94, 2025) and our recent elimination of $2 \parallel ab$ (forcing $4 \mid ab$ and $7 \nmid (a + b)$ for all $n \ge 2$), we introduce a second unit-coefficient untwisted Freitas curve $E^{(2),*}_{a,b} / K_7$ removing the $\pp_7^2$ ($49\times$) conductor factor via the global unit syzygy $(-1-t)(a+b)^2 + (t+2)g_1 - g_2 = 0$.
+
+For every $4 \mid ab$ and $7 \nmid (a+b)$, we prove universally via explicit constant Tate shifts that: (1)~$E^{(1),*}_{a,b}$ has Kodaira type $\mathrm{IV}$ ($f_{\qq_2} = 2$, $4 \parallel b_6'$) and purely tame inertia $\Phi_{\qq_2} \cong C_3$ inverted by arithmetic Frobenius ($\Nm(\qq_2) = 8 \equiv -1 \pmod 3$), yielding a self-contained $6$-line proof of absolute irreducibility of $\bar{\rho}_{E^{(1),*}_{a,b}, p}|_{G_{K_{7,\qq_2}}}$ and exact conductor preservation for every prime $p \ge 5$; and (2)~$E^{(2),*}_{a,b}$ has Kodaira type $\mathrm{III}$ ($f_{\qq_2} = 3$) and wild non-abelian inertia $\SL_2(\FF_3)$ of order~$24$. Combining cubic modularity (Derickx--Najman--Siksek), Hilbert level lowering (Freitas--Siksek), and our exact $48$-dimensional definite-quaternion classification of $S_2^{\mathrm{new}}(\qq_2^3)$ ($\dim = 5$), we geometrically identify all five newforms of $S_2^{\mathrm{new}}(\qq_2^3)$ and the unique newform $\mathrm{BC}(196b1)$ of $S_2^{\mathrm{new}}(\qq_2^2)$ via Frey curves attached to the trivial solutions $(0, 1)$ and $(1, -1)$, their Galois conjugates, and the $(-1)$-quadratic twist of $E^{(1),*}_{1,1}$ (where $(1, 1)$ solves $x^7 + y^7 = 2z^n$), proving that for \emph{every} prime $p \ge 5$ ($p \neq 7$), every nontrivial primitive solution $(a, b, c)$ to $x^7 + y^7 = z^p$ satisfies simultaneously
+\[
+\bar{\rho}_{E^{(1),*}_{a,b}, p} \simeq \bar{\rho}_{\mathrm{BC}(196b1), p}
+\qquad \text{and} \qquad
+\bar{\rho}_{E^{(2),*}_{a,b}, p} \simeq \bar{\rho}_{\sigma(E^{(2),*}_{0,1}), p}
+\quad (\exists\,\sigma \in \mathrm{Gal}(K_7/\QQ)).
+\]
+Applying Serre--Tate local theory over $K_{7,\pp} \cong \QQ_p$ at every split prime $q \equiv \pm 1 \pmod 7$ (closing $p = q$ without gaps), we prove unconditionally for \emph{every} integer $n \ge 2$ (with zero lower bound on $n$ and zero exceptional exponents) that $12 \mid ab$ and $43 \mid ab$ (without invoking Dahmen--Siksek in our multi-Frey elimination), $60 \mid ab$, and $M_{189} \mid ab$ across $189$ certified odd primes $\le 21{,}841$, where $M_{189} > 7.345 \times 10^{637}$ ($638$ digits), forcing $\max(|a|, |b|) > 8.570 \times 10^{318}$ and $|c|^n > 2.774 \times 10^{1914}$, and eliminating all but $6.25 \times 10^{-582}$ of primitive pairs $(a, b)$. Full resolution of $4 \mid ab$ remains open, and we document the exact dyadic twist barrier ($0/448$ conductor differences mod~$8$). Core algebraic, Tate-shift, dihedral irreducibility, $\FF_7$/$\FF_{27}$/$\FF_{125}$/$\FF_{43}$ trace, and sum-of-squares height-bound steps are formally verified in a zero-dependency Lean~4.35.0 companion ($14$ theorems, $0$ warnings), paired with deterministic pure-stdlib zero-float Python and independent PARI/GP certificates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Consider the generalized Fermat equation of signature $(7, 7, n)$:
+\begin{equation}\label{eq:gfe77n}
+x^7 + y^7 = z^n, \qquad n \ge 2.
+\end{equation}
+An integer solution $(a, b, c) \in \ZZ^3$ is \emph{primitive} if $\gcd(a, b, c) = 1$, and \emph{trivial} if $abc = 0$. Complete resolution is known for $n = 2, 3$ (Darmon--Merel~\cite{DM97}), $n = 5$ unconditionally and $n = 11$ under GRH (Dahmen--Siksek~\cite{DS14}), and $n = 7$ (Lam\'e~\cite{Lam39}). For general $n \ge 2$, Billerey, Chen, Dieulefait, and Freitas~\cite[Theorem~1.4(1)]{BCDF25} proved unconditionally that every nontrivial primitive solution satisfies $2 \mid ab$ and $7 \nmid (a + b)$ (while completely resolving $x^7 + y^7 = 3z^n$ in~\cite[Theorem~1.2]{BCDF25}; earlier~\cite{BCDF19} resolved $x^5 + y^5 = 3z^n$, $x^{13} + y^{13} = 3z^n$ for $7 \nmid n$, and $x^5 + y^5 = dz^n$ for $d \in \{1,2\}$ under local conditions), leaving the full resolution of~\eqref{eq:gfe77n} conditional on the Cartan case of Darmon's Big Image Conjecture~\cite[Theorem~1.4(2)]{BCDF25}. In~\cite{Dal26b}, we unconditionally eliminated $2 \parallel ab$ for all $n \ge 2$, upgrading~\cite[Theorem~1.4(1)]{BCDF25} to
+\begin{equation}\label{eq:4divab}
+4 \mid ab \qquad \text{and} \qquad 7 \nmid (a + b).
+\end{equation}
+Separately, in~\cite{Dal26a} we showed that $J_7^-(a,b)$ forces $16$ primes ($\approx 4.95 \times 10^{35}$) to divide $ab$, but only asymptotically for exponents $p > \sqrt{q}$ above the Weil threshold.
+
+In the present work, we remove \emph{every} lower bound on the exponent $n \ge 2$ by establishing an unconditional simultaneous multi-Frey rigidity theorem over $K_7 = \QQ(\zeta_7)^+$ for \emph{two} unit-coefficient untwisted Freitas elliptic curves $E^{(1),*}_{a,b}$ and $E^{(2),*}_{a,b}$ simultaneously, and exploiting it across all primes $q \le 50{,}000$.
+
+\begin{theorem}[Simultaneous Multi-Frey Rigidity for $x^7 + y^7 = z^n$]\label{thm:rigidity}
+Let $p \ge 5$, $p \neq 7$, be a prime, and let $(a, b, c) \in \ZZ^3$ be a nontrivial primitive solution to $x^7 + y^7 = z^p$. By~\eqref{eq:4divab}, $4 \mid ab$ and $7 \nmid (a + b)$. Define over $K_7 = \QQ(t)/(t^3 + t^2 - 2t - 1)$ the two unit-coefficient untwisted Freitas elliptic curves~\eqref{eq:E1star} and~\eqref{eq:E2star}. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Both residual representations $\bar{\rho}_{E^{(1),*}_{a,b}, p}$ and $\bar{\rho}_{E^{(2),*}_{a,b}, p}$ are \textbf{locally absolutely irreducible at $\qq_2 = (2)$}, with exact dyadic Artin conductors $f_{\qq_2}(\bar{\rho}_{E^{(1),*}_{a,b}, p}) = 2$ (tame inertia $C_3$ and projective decomposition image $S_3$) and $f_{\qq_2}(\bar{\rho}_{E^{(2),*}_{a,b}, p}) = 3$ (wild inertia $\SL_2(\FF_3)$).
+\item All five newforms of $S_2^{\mathrm{new}}(\qq_2^3)$ and the unique newform of $S_2^{\mathrm{new}}(\qq_2^2)$ are realized by explicit modular elliptic curves over $K_7$ (Table~\ref{tab:five-forms}): Frey curves attached to the trivial solutions $(a, b) \in \{(0, 1), (1, -1)\}$, their Galois conjugates, and the $(-1)$-quadratic twist of $E^{(1),*}_{1,1}$ (where $(1, 1)$ solves $x^7 + y^7 = 2z^n$).
+\item Unconditionally (without Darmon's Big Image Conjecture or $X_0(4p)(K_7)$ isogeny bounds), there exists $\sigma \in \mathrm{Gal}(K_7/\QQ)$ such that \textbf{simultaneously}
+\begin{equation}\label{eq:sim-iso}
+\bar{\rho}_{E^{(1),*}_{a,b}, p} \simeq \bar{\rho}_{E^{(1),*}_{0,1}, p} = \bar{\rho}_{\mathrm{BC}(196b1), p}
+\qquad \text{and} \qquad
+\bar{\rho}_{E^{(2),*}_{a,b}, p} \simeq \bar{\rho}_{\sigma(E^{(2),*}_{0,1}), p}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional All-Exponents Divisibility and Explicit Height Bounds]\label{thm:divisibility}
+Let $n \ge 2$ be \textbf{any} integer, and let $(a, b, c) \in \ZZ^3$ be any nontrivial primitive solution to $x^7 + y^7 = z^n$. Then $7 \nmid (a + b)$ and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \textbf{Small moduli (finite-field trace steps kernel-verified in Lean~4.35.0):} $12 \mid ab$ and $43 \mid ab$ (hence $516 \mid ab$, where our multi-Frey elimination applies directly for all $n \ge 2$ without invoking Dahmen--Siksek for $n = 5$, building on~\cite[Theorem~1.4(1)]{BCDF25} and~\cite{Dal26b}), and $60 \mid ab$ (using~\cite{DS14} for $n = 5$).
+\item \textbf{Single-curve $E^{(2),*}$ and Dahmen--Siksek-free tiers:} $E^{(2),*}_{a,b}$ alone forces $M_{13} \mid ab$ across $13$ odd primes ($M_{13} = 730{,}245{,}021{,}768{,}371{,}211{,}408{,}407{,}394{,}732$, $30$ digits; using~\cite{DS14} for $n = 5$ on $10$ of the $13$ primes, namely $71$, $127$, $139$, $211$, $307$, $587$, $631$, $643$, $839$, $1051$, of which $127$, $211$, $643$ lose their $n = 5$ dependence once paired with $E^{(1),*}$); without invoking~\cite{DS14} for $n = 5$ in our multi-Frey elimination, $(E^{(1),*}, E^{(2),*})$ forces $M_{18} \mid ab$ across $18$ odd primes ($M_{18} > 5.260 \times 10^{41}$, $42$ digits).
+\item \textbf{Full certified $638$-digit divisibility (zero lower bound on $n \ge 2$):} Using~\cite{DS14} for $n = 5$, let $\mathcal{S}_{189}$ be the explicit set of $189$ odd primes ($q \in \{3, 5\}$ together with $187$ split primes $q \equiv \pm 1 \pmod 7$, $q \le 21{,}841$, discovered by an exhaustive scan up to $50{,}000$; Table~\ref{tab:primes}). Then
+\begin{equation}\label{eq:M189}
+M_{189} \coloneqq 4 \prod_{q \in \mathcal{S}_{189}} q = 7.3452398769\ldots \times 10^{637} \;\Big|\; ab \qquad (638\text{ decimal digits}),
+\end{equation}
+eliminating all but $\frac{1}{3} \cdot \frac{7}{8} \prod_{q \in \mathcal{S}_{189}} \frac{2}{q + 1} \approx 6.25 \times 10^{-582}$ ($> 581$ nines) of primitive pairs $(a, b)$.
+\item \textbf{Unconditional explicit lower bounds:} Every nontrivial primitive solution $(a, b, c)$ to $x^7 + y^7 = z^n$ ($n \ge 2$) satisfies
+\begin{equation}\label{eq:height-bounds}
+\begin{aligned}
+\max(|a|, |b|) &> \sqrt{M_{189}} > 8.5704 \times 10^{318} && (319\text{ digits}),\\
+|c|^n = |a^7 + b^7| &\ge 7 M_{189}^3 > 2.7740 \times 10^{1914} && (1{,}915\text{ digits}).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest Open Boundary and Exact Dyadic Twist Barrier]\label{rem:open}
+Complete unconditional resolution of $x^7 + y^7 = z^n$ ($n \ge 2$) in the regime $4 \mid ab$, $7 \nmid (a + b)$ remains \textbf{open} (all prime exponents $p \ge 11$ remain open unconditionally, $p = 11$ being resolved conditionally under GRH in~\cite{DS14} and all $p \ge 13$ remaining open even under GRH). In~\S\ref{sec:dyadic}, we show why purely dyadic methods stall at $4 \mid ab$: under the minimal shift $(t^2 + t, t, t^2 + 1)$, the minimal models of $E^{(2),*}_{4u, v}$ satisfy $M_{4,1} \equiv M_{4,3} \equiv M_{0,1} \pmod 4$ and $M_{8,1} \equiv M_{0,1} \pmod 8$, and an exhaustive scan across all $448$ odd $2$-adic unit twists $d \bmod 8$ reveals \emph{zero} conductor differences from $(0, 1)$ for either $E^{(1),*}$ or $E^{(2),*}$. This local barrier motivates passing from dyadic conductor separation to simultaneous global rigidity~\eqref{eq:sim-iso}.
+\end{remark}
+
+\section{Both Unit-Coefficient Untwisted Freitas Curves over \texorpdfstring{$K_7$}{K7}}\label{sec:curves}
+
+Let $K_7 = \QQ(\zeta_7)^+ = \QQ(t)/(t^3 + t^2 - 2t - 1)$, with ring of integers $\OK_{K_7} = \ZZ[t]$, $\disc(K_7) = 49$, and class numbers $h(K_7) = h^+(K_7) = 1$. The rational primes $2, 3, 5, 7$ decompose as $\qq_2 = (2)$ (inert, $\Nm(\qq_2) = 8$), $\pp_3 = (3)$ (inert, $\Nm(\pp_3) = 27$), $\pp_5 = (5)$ (inert, $\Nm(\pp_5) = 125$), and $\pp_7 = (d_7)$ (totally ramified, $\Nm(\pp_7) = 7$, $d_7 = t - 2$, $\Nm(d_7) = -7$). A rational prime $q \neq 7$ splits completely in $K_7$ if and only if $q \equiv \pm 1 \pmod 7$, in which case $(q) = \pp_{q,1} \pp_{q,2} \pp_{q,3}$ with $K_{7, \pp_{q,j}} \cong \QQ_q$.
+
+Write $t_1 = t$, $t_2 = t^2 - 2$, $t_3 = 1 - t - t^2$ for the conjugates of $t$, and define the four quadratic forms in $(a, b) \in \ZZ^2$:
+\[
+g_0(a, b) \coloneqq (a + b)^2, \qquad g_j(a, b) \coloneqq a^2 + t_j ab + b^2 \quad (j = 1, 2, 3),
+\]
+so that $g_1(a, b) g_2(a, b) g_3(a, b) = \Phi_7(a, b) \coloneqq (a^7 + b^7)/(a + b)$ (Lean Theorem~3).
+
+\begin{proposition}[Dual Global Unit Syzygies]\label{prop:dual-syzygies}
+Define $b_1, b_2, b_3, u_2 \in \OK_{K_7}$ by
+\[
+b_1 \coloneqq 1 - t - t^2, \qquad b_2 \coloneqq 2t + t^2, \qquad b_3 \coloneqq -1 - t, \qquad u_2 \coloneqq t + 2.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $d_7 b_1 = t_2 - t_3$, $d_7 b_2 = t_3 - t_1$, $d_7 b_3 = t_1 - t_2$, $d_7 u_2 = t_2 - 2$, $d_7 (-1) = 2 - t_1$, and $d_7 (t^2 + 2t - 1)^2 = -7$.
+\item $b_1, b_2, b_3, u_2 \in \OK_{K_7}^\times$ are global units of norm $+1$, with explicit inverses $b_1^{-1} = 1 - t^2$, $b_2^{-1} = t - 1$, $b_3^{-1} = t^2 - 2$, $u_2^{-1} = t^2 - t$, $b_1 b_2 b_3 = 3 + 7t + 3t^2$ (inverse $1 - 2t + t^2$), and $(b_3 u_2)^2 = 9 + 23t + 10t^2$.
+\item For all $a, b \in \ZZ$, both ternary linear syzygies hold identically in $\OK_{K_7}$:
+\begin{equation}\label{eq:dual-syz}
+b_1 g_1(a, b) + b_2 g_2(a, b) + b_3 g_3(a, b) = 0, \qquad
+b_3 g_0(a, b) + u_2 g_1(a, b) - g_2(a, b) = 0.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All identities are direct polynomial computations in $\ZZ[t]/(t^3 + t^2 - 2t - 1)$ and $\ZZ[t, a, b]/(t^3 + t^2 - 2t - 1)$, formally kernel-verified in Lean Theorems~1--2 and independently verified in PARI/GP.
+\end{proof}
+
+Attached to the two unit-coefficient syzygies~\eqref{eq:dual-syz}, we define the two \emph{untwisted unit-coefficient Freitas curves} over $K_7$ (each obtained by twisting the corresponding Freitas curve~\cite{Fre15,BCDF25} by $d_7 = t - 2$):
+\begin{align}
+E^{(1),*}_{a,b} &: y^2 = x\bigl(x - b_1 g_1(a, b)\bigr)\bigl(x + b_3 g_3(a, b)\bigr), \label{eq:E1star}\\
+E^{(2),*}_{a,b} &: y^2 = x\bigl(x - b_3 g_0(a, b)\bigr)\bigl(x - g_2(a, b)\bigr). \label{eq:E2star}
+\end{align}
+Their standard Weierstrass discriminants are
+\begin{align*}
+\Delta\bigl(E^{(1),*}_{a,b}\bigr) &= 16 (b_1 b_2 b_3)^2 \, g_1(a, b)^2 g_2(a, b)^2 g_3(a, b)^2,\\
+\Delta\bigl(E^{(2),*}_{a,b}\bigr) &= 16 (b_3 u_2)^2 \, g_0(a, b)^2 g_1(a, b)^2 g_2(a, b)^2.
+\end{align*}
+Both curves are symmetric in $(a, b)$ (since $g_0, g_1, g_2, g_3$ are symmetric in $a, b$) and homogeneous of degree~$2$ in $(a, b)$: for any nonzero scalar $\lambda$, replacing $(a, b)$ by $(\lambda a, \lambda b)$ scales the $x$-roots by $\lambda^2$, which is an isomorphism $(x, y) \mapsto (\lambda^2 x, \lambda^3 y)$ over any field containing $\lambda$.
+
+\begin{proposition}[Odd-Prime Semistability and Good Reduction at $\pp_7$]\label{prop:odd-semistable}
+Let $a, b \in \ZZ$ be coprime integers with $7 \nmid (a + b)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The four ideals $(a + b)$, $(g_1(a, b))$, $(g_2(a, b))$, $(g_3(a, b))$ of $\OK_{K_7}$ are pairwise coprime.
+\item Both $E^{(1),*}_{a,b}$ and $E^{(2),*}_{a,b}$ have \textbf{good reduction} at $\pp_7$ ($f_{\pp_7} = 0$).
+\item At every odd prime ideal $\qq \nmid 2$ of $\OK_{K_7}$, both models~\eqref{eq:E1star} and~\eqref{eq:E2star} are minimal and semistable: $E^{(1),*}_{a,b}$ (resp.\ $E^{(2),*}_{a,b}$) is good iff $\qq \nmid g_1 g_2 g_3$ (resp.\ $\qq \nmid g_0 g_1 g_2$), and otherwise multiplicative with $v_{\qq}(c_4) = 0$ and $v_{\qq}(\Delta_{\min}) = 2 v_{\qq}(g_j)$ (or $4 v_{\qq}(a + b)$ if $\qq \mid (a + b)$ for $E^{(2),*}$).
+\item If in addition $a^7 + b^7 = c^p$ for $c \in \ZZ$ and prime $p \ge 5$, then $p \mid v_{\qq}(\Delta_{\min})$ for both curves at every odd prime ideal $\qq \nmid 2$ of $\OK_{K_7}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $t_j \equiv 2 \pmod{\pp_7}$, we have $g_j(a, b) \equiv (a + b)^2 \not\equiv 0 \pmod{\pp_7}$, and both $b_1 b_2 b_3$ and $b_3 u_2$ are global units, giving $v_{\pp_7}(\Delta) = 0$ for both curves. Pairwise coprimality of $(a+b), (g_1), (g_2), (g_3)$ follows as in~\cite[Proposition~2.2]{Dal26b}: any common prime divisor $\qq$ of $g_i$ and $g_j$ divides $(t_i - t_j) ab = d_7 b_k ab$, forcing $\qq \mid ab$ since $\qq \neq \pp_7$, contradicting $\gcd(a, b) = 1$; similarly $\qq \mid (a+b)$ and $\qq \mid g_j$ forces $\qq \mid a^2(2 - t_j)$, again impossible since $(2 - t_j) = \pp_7$. For any odd prime $\qq$ dividing $\Delta$ of either curve, exactly one of the three summands in the corresponding syzygy~\eqref{eq:dual-syz} lies in $\qq$, so the symmetric invariant $c_4 = 16(\alpha^2 + \alpha\beta + \beta^2)$ is a $\qq$-adic unit ($v_{\qq}(c_4) = 0$), establishing minimality and semistability. Finally, $(a+b) g_1 g_2 g_3 = c^p$ and pairwise coprimality force $p \mid v_{\qq}(a+b)$ and $p \mid v_{\qq}(g_j)$, hence $p \mid v_{\qq}(\Delta_{\min})$ at every odd prime $\qq \nmid 2$.
+\end{proof}
+
+\section{Universal Tate Shifts, Local Dihedral Irreducibility, and Simultaneous Level Lowering}\label{sec:dyadic}
+
+Assume now that $a, b \in \ZZ$ are coprime with $4 \mid ab$. By symmetry in $(a, b)$, assume without loss of generality that $a = 4u$ and $b = 2v + 1$ for integers $u, v \in \ZZ$. Set $X = a^2 + b^2$ and $Y = ab$, so $X \equiv 1 \pmod 4$ and $Y \equiv 0 \pmod 4$.
+
+\begin{theorem}[Universal Dyadic Reduction for Both Curves at $4 \mid ab$]\label{thm:both-tate}
+For all $u, v \in \ZZ$, set $a = 4u$ and $b = 2v + 1$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Under the constant shift $(r_0, s_0, t_0) = (t, t^2 + 1, t^2)$, the curve $E^{(1),*}_{4u, 2v+1}$ satisfies
+\[
+v_{\qq_2}(a_1'), v_{\qq_2}(a_2'), v_{\qq_2}(a_3') \ge 1, \quad
+v_{\qq_2}(a_4'), v_{\qq_2}(a_6') \ge 2, \quad
+v_{\qq_2}(b_6') = 2, \quad
+v_{\qq_2}(\Delta) = v_{\qq_2}(c_4) = 4,
+\]
+where $b_6' = a_3'^2 + 4 a_6'$. Consequently, $E^{(1),*}_{4u, 2v+1}$ is minimal at $\qq_2$ with Kodaira type~$\mathrm{IV}$ ($m = 3$), conductor exponent $f_{\qq_2} = 2$, and $v_{\qq_2}(j) = 8 > 0$.
+\item Under the constant shift $(r_0, s_0, t_0) = (t^2 + t, t, t^2 + 1)$, the transformed coefficients of $E^{(2),*}_{a, b}$ are
+\begin{align*}
+a_1' &= 2t, \qquad a_2' = (-t^2 + 2t + 4)Y + t X + (2t^2 + 3t), \qquad a_3' = 2t^2 + 2,\\
+a_4' &= 2Y^2 + \bigl((-2t - 1)X + (4t^2 + 14t + 4)\bigr)Y\\
+     &\quad + (-t - 1)X^2 + (4t + 2)X + (8t^2 + 3t + 1),\\
+a_6' &= (2t^2 + 2t)Y^2 + \bigl((-t^2 - 5t - 2)X + (6t^2 + 18t + 7)\bigr)Y\\
+     &\quad + (-t^2 - 3t - 1)X^2 + (t^2 + 5t + 2)X + (10t + 3),\\
+c_4  &= 16\bigl((3t^2 + 7t + 5)Y^2 + (6t^2 + 10t + 1)XY + (t^2 + 3t + 3)X^2\bigr).
+\end{align*}
+At $(a, b) = (4u, 2v + 1)$, this yields universally $v_{\qq_2}(a_1'), v_{\qq_2}(a_2'), v_{\qq_2}(a_3') \ge 1$, $v_{\qq_2}(a_4') = 1$ ($a_4' \equiv 2t + 2 \pmod 4$), $v_{\qq_2}(a_6') \ge 2$, and $v_{\qq_2}(\Delta) = v_{\qq_2}(c_4) = 4$. Consequently, $E^{(2),*}_{4u, 2v+1}$ is minimal at $\qq_2$ with Kodaira type~$\mathrm{III}$ ($m = 2$), conductor exponent $f_{\qq_2} = 3$, and $v_{\qq_2}(j) = 8 > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), substituting $(X, Y) \equiv (1, 0) \pmod 4$ into the shifted model of~\cite[eq.~(6)]{Dal26b} yields $2 \mid a_1', a_2', a_3'$, $4 \mid a_4'$, $4 \mid a_6'$, $16 \parallel \Delta$, and $16 \parallel c_4$; moreover $a_3' = 2t^2$ gives $a_3'^2 = 4t^4 = 4(3t^2 - t - 1)$, while $4 \mid a_6'$ gives $16 \mid 4 a_6'$, whence $b_6' = a_3'^2 + 4 a_6' \equiv 4(3t^2 - t - 1) \pmod{16}$, so $4 \parallel b_6'$ ($v_{\qq_2}(b_6') = 2$) universally (all eleven clauses formally verified over $\ZZ$ in Lean Theorem~4). By Tate's algorithm~\cite{Tat75} (Step~5) and Ogg's formula~\cite{Ogg67}, $E^{(1),*}_{4u, 2v+1}$ has Kodaira type~$\mathrm{IV}$ ($m = 3$) and $f_{\qq_2} = 4 + 1 - 3 = 2$.
+
+For~(ii), substituting $(X, Y) \equiv (1, 0) \pmod 4$ gives $a_2' \equiv 2t^2 + 4t \equiv 0 \pmod 2$, $a_4' \equiv 8t^2 + 6t + 2 \equiv 2t + 2 \pmod 4$ ($2 \parallel a_4'$), $a_6' \equiv 12t + 4 \equiv 0 \pmod 4$, $c_4/16 \equiv t^2 + t + 1 \pmod 2$, and $\Delta/16 \equiv 9 + 23t + 10t^2 \equiv 1 + t \pmod 2$ (all ten clauses formally verified over $\ZZ$ in Lean Theorem~5, and cross-checked on $128/128$ pairs mod~$32$ in PARI/GP). By Tate's algorithm Step~4 and Ogg's formula, $E^{(2),*}_{4u, 2v+1}$ has Kodaira type~$\mathrm{III}$ ($m = 2$) and $f_{\qq_2} = 4 + 1 - 2 = 3$.
+\end{proof}
+
+Note that under $(r_0, s_0, t_0) = (t^2 + t, t, t^2 + 1)$, direct coefficient subtraction in PARI/GP shows $M_{4,1} \equiv M_{4,3} \equiv M_{0,1} \pmod 4$ and $M_{8,1} \equiv M_{0,1} \pmod 8$, and an exhaustive scan across all $448$ odd elements $d \in \OK_{K_7}/8\OK_{K_7}$ produces $0/448$ conductor differences between $(4, 1)$, $(4, 3)$, $(8, 1)$, and $(0, 1)$ for both $E^{(1),*}$ and $E^{(2),*}$, confirming Remark~\ref{rem:open}.
+
+We now give our self-contained local proof of absolute irreducibility and exact conductor preservation for \emph{both} curves at $\qq_2$ for every prime $p \ge 5$, avoiding any appeal to $X_0(4p)(K_7)$.
+
+\begin{lemma}[Universal $2 \times 2$ Dihedral Local Irreducibility]\label{lem:dihedral}
+Let $K$ be any integral domain of characteristic $\neq 3$ (e.g., $\overline{\FF}_p$ for any prime $p \ge 5$). Suppose $A, B \in M_2(K)$ satisfy $A^3 = I$, $A \neq I$, $\det(A) = 1$, $B A = A^2 B$, and $\det(B) \neq 0$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $A$ has no nonzero fixed vector: $Av = v \implies v = 0$.
+\item $A$ and $B$ have no common nonzero eigenvector: $Av = \lambda v$ and $Bv = \mu v \implies v = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $D \coloneqq \det(A - I) = (a - 1)(d - 1) - bc = 2 - \Tr(A)$ (using $\det(A) = ad - bc = 1$). If $D = 0$, then $\Tr(A) = 2$, so Cayley--Hamilton gives $A^2 = 2A - I$ and hence $A^3 = 3A - 2I$, forcing $3(A - I) = A^3 - I = 0$. Since $3 \neq 0$ in the integral domain $K$, this forces $b = c = 0$ and $(a - 1)^2 = 0 \implies a = d = 1$, contradicting $A \neq I$. Thus $D \neq 0$. If $Av = v$, then multiplying $(A - I)v = 0$ by $\mathrm{adj}(A - I)$ yields $Dv = 0$, so $v = 0$, proving~(i).
+
+For~(ii), suppose $Av = \lambda v$ and $Bv = \mu v$. Applying $B A = A^2 B$ to $v$ yields $\mu \lambda v = \lambda^2 \mu v$, i.e., $\mu \lambda (\lambda - 1) v = 0$. If $\mu = 0$, then $Bv = 0 \implies \det(B) v = 0 \implies v = 0$. If $\lambda = 0$, then $v = A^3 v = \lambda^3 v = 0$. If $\lambda = 1$, then $Av = v$, so $v = 0$ by~(i). (Formally verified over arbitrary integral domains with $3 \neq 0$ in Lean Theorem~6.)
+\end{proof}
+
+\begin{theorem}[Local Absolute Irreducibility and Simultaneous Level Lowering]\label{thm:level-lowering}
+Let $(a, b, c)$ be a nontrivial primitive solution to $a^7 + b^7 = c^p$ with prime $p \ge 5$, $p \neq 7$, $4 \mid ab$, and $7 \nmid (a + b)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For $E = E^{(1),*}_{a,b}$, the inertia image $\Phi_{\qq_2} = \rho_{E, \ell}(I_{\qq_2})$ is purely tame of exact order~$3$ ($\Phi_{\qq_2} \cong C_3$). For every prime $p \ge 5$, the residual representation $\bar{\rho}_{E^{(1),*}_{a,b}, p}|_{G_{K_{7,\qq_2}}}$ is \textbf{absolutely irreducible} with exact dyadic Artin conductor $f_{\qq_2}(\bar{\rho}_{E^{(1),*}_{a,b}, p}) = 2$.
+\item For $E = E^{(2),*}_{a,b}$, the inertia image $\Phi_{\qq_2}$ is isomorphic to $\SL_2(\FF_3)$ (non-abelian of order~$24$). For every prime $p \ge 5$, $\bar{\rho}_{E^{(2),*}_{a,b}, p}|_{I_{\qq_2}}$ is \textbf{absolutely irreducible} with exact dyadic Artin conductor $f_{\qq_2}(\bar{\rho}_{E^{(2),*}_{a,b}, p}) = 3$.
+\item There exist parallel weight-$2$ Hilbert cuspidal newforms $f^{(1)} \in S_2^{\mathrm{new}}(\qq_2^2)$ (norm $64$) and $f^{(2)} \in S_2^{\mathrm{new}}(\qq_2^3)$ (norm $512$), both of trivial central character, and primes $\QQf_i \mid p$ of their Hecke fields such that
+\[
+\bar{\rho}_{E^{(1),*}_{a,b}, p} \simeq \bar{\rho}_{f^{(1)}, \QQf_1}
+\qquad \text{and} \qquad
+\bar{\rho}_{E^{(2),*}_{a,b}, p} \simeq \bar{\rho}_{f^{(2)}, \QQf_2}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), by Theorem~\ref{thm:both-tate}(i), $E = E^{(1),*}_{a,b}$ has $v_{\qq_2}(\Delta_{\min}) = 4$, $v_{\qq_2}(j) = 8 > 0$, and $f_{\qq_2} = 2$. Since $E$ has potentially good reduction with $j(\bar{E}) = 0 \in \FF_8$, the inertia image $\Phi_{\qq_2}$ injects into $\Aut(\bar{E}) \cong \SL_2(\FF_3)$~\cite{ST68,Kra90}, so $|\Phi_{\qq_2}| \mid 24$, and attaining good reduction over a totally ramified extension of degree $|\Phi_{\qq_2}|$ forces $12 \mid 4|\Phi_{\qq_2}|$, i.e., $3 \mid |\Phi_{\qq_2}|$. Because $E$ has additive reduction, $V^{I_{\qq_2}} = 0$, so the Artin conductor formula~\cite{Ogg67,Ser79} gives $2 = f_{\qq_2} = \dim(V / V^{I_{\qq_2}}) + \sw(V) = 2 + \sw(V)$, forcing $\sw(V) = 0$. Hence the wild inertia subgroup $P_{\qq_2}$ (the Sylow $2$-subgroup of $I_{\qq_2}$) acts trivially on $V$, so $2 \nmid |\Phi_{\qq_2}|$. Combined with $|\Phi_{\qq_2}| \mid 24$ and $3 \mid |\Phi_{\qq_2}|$, this forces $|\Phi_{\qq_2}| = 3$ (Lean Theorem~7).
+
+Let $\sigma \in I_{\qq_2}$ generate $\Phi_{\qq_2} \cong C_3$, and let $\varphi \in G_{K_{7, \qq_2}}$ lift the arithmetic Frobenius of $\FF_8 / \FF_2$ ($\Nm(\qq_2) = 8$). Because $p \ge 5$ ($\qq_2 \nmid p$), reduction $E[p] \xrightarrow{\sim} \bar{E}[p]$ is $I_{\qq_2}$-equivariant over the semistability extension and $\Aut(\bar{E}) \hookrightarrow \GL_2(\FF_p)$ is injective~\cite{ST68}; hence $A \coloneqq \bar{\rho}_{E, p}(\sigma)$ has exact order~$3$ ($A^3 = I, A \neq I$) and determinant $\det(A) = \chi_p(\sigma) = 1$ (since $\chi_p$ is unramified at $\qq_2$). Because $P_{\qq_2}$ acts trivially, $\bar{\rho}_{E, p}|_{I_{\qq_2}}$ factors through tame inertia $I_{\qq_2}^{\mathrm{tame}}$, on which $\varphi$ acts by conjugation via $\gamma \mapsto \gamma^8$~\cite[Ch.~IV, \S2, Prop.~7]{Ser79}. Since $8 \equiv -1 \pmod 3$, $B \coloneqq \bar{\rho}_{E, p}(\varphi) \in \GL_2(\FF_p)$ satisfies $B A B^{-1} = A^{-1} = A^2$, i.e., $B A = A^2 B$, with $\det(B) \neq 0$. Applying Lemma~\ref{lem:dihedral} over $K = \overline{\FF}_p$ yields BOTH $(\bar{\rho}_{E,p})^{I_{\qq_2}} = 0$ (whence $f_{\qq_2}(\bar{\rho}_{E,p}) = 2 + 0 = 2$) AND absolute irreducibility of $\bar{\rho}_{E, p}|_{G_{K_{7,\qq_2}}}$.
+
+For~(ii), Theorem~\ref{thm:both-tate}(ii) gives $v_{\qq_2}(\Delta_{\min}) = 4$, $v_{\qq_2}(j) = 8 > 0$, and $f_{\qq_2} = 3$. As in~\cite[Theorem~3.3]{Dal26b}, $3 \mid |\Phi_{\qq_2}| \mid 24$, abelian inertia ($|\Phi_{\qq_2}| \in \{3, 6\}$) gives even conductor $2a(\chi) \neq 3$, and $\SL_2(\FF_3)$ has no subgroup of index~$2$ (Lean Theorem~7; independently confirmed by $32/32$ mod-$16$ $3$-division resolvent $\QQ_2$-irreducibility checks in PARI/GP). Hence $\Phi_{\qq_2} \cong \SL_2(\FF_3)$. Since $\gcd(p, 24) = 1$ (Lean Theorem~8), Maschke's theorem gives faithful, absolutely irreducible reduction modulo~$p$ with exact conductor $f_{\qq_2}(\bar{\rho}_{E^{(2),*}_{a,b}, p}) = 3$.
+
+For~(iii), for every prime $p \ge 5$, $p \neq 7$, every $\pp \mid p$ is unramified in $K_7/\QQ$ ($e = 1 < p - 1$), $(p - 1)/2 \nmid 3$ (Lean Theorem~8, so $\QQ(\zeta_p)^+ \not\subseteq K_7$), both curves are modular by Derickx--Najman--Siksek~\cite[Theorem~1]{DNS20}, and both are semistable with $p \mid v_{\qq}(\Delta_{\min})$ at all odd $\qq \nmid 2$ by Proposition~\ref{prop:odd-semistable}. Moreover, both $\bar{\rho}_{E^{(i),*}_{a,b}, p}$ remain irreducible even over $H \coloneqq G_{K_7(\zeta_p)}$: for $E^{(2),*}_{a,b}$, $K_7(\zeta_p)/K_7$ is unramified at $\qq_2$ (as $p$ is odd), so $I_{\qq_2} \subset H$ retains image $\SL_2(\FF_3)$; for $E^{(1),*}_{a,b}$, set $\bar{\rho} \coloneqq \bar{\rho}_{E^{(1),*}_{a,b}, p}$ and suppose $\bar{\rho}|_H$ were reducible over $\overline{\FF}_p$. By Clifford's theorem applied to the irreducible representation $\bar{\rho}$ and normal subgroup $H \trianglelefteq G_{K_7}$ with cyclic quotient $\mathrm{Gal}(K_7(\zeta_p)/K_7) \cong (\ZZ/p\ZZ)^\times$, either $\bar{\rho}|_H$ is isotypic (so $H$ acts by scalars, forcing $A = \bar{\rho}(\sigma)$ scalar since $I_{\qq_2} \subset H$, impossible as $A^3 = I$, $\det(A) = 1$, $A \neq I$), or $\bar{\rho} \simeq \mathrm{Ind}_{G_L}^{G_{K_7}}(\chi)$ for the unique quadratic subextension $L = K_7(\sqrt{p^*}) \subseteq K_7(\zeta_p)$ ($p^* = (-1)^{(p-1)/2} p$). In the latter case, fixing $\pp \mid p$ in $K_7$ (unramified over $\QQ$, so $e = 1$ and $I_{\pp} = I_p$), $\pp$ is tamely ramified of degree~$2$ in $L/K_7$, whence Mackey's theorem forces $\bar{\rho}_{E^{(1),*}_{a,b}, p}|_{I_{\pp}} \simeq \psi \oplus \psi \varepsilon$, where $\varepsilon$ is the unique quadratic character of $I_{\pp}$ (character ratio of exact order~$2$). By contrast, semistability at $\pp$ gives ratio $\chi_p|_{I_{\pp}}$ of order $p - 1 \ge 4 > 2$ in the ordinary/multiplicative cases, while in the good supersingular case ($e = 1$) Serre~\cite[Prop.~12]{Ser72} and Raynaud~\cite[Theorem~3.4.3]{Ray74} give $E^{(1),*}_{a,b}[p]|_{I_{\pp}} \otimes \overline{\FF}_p \simeq \psi_2 \oplus \psi_2^p$, whose character ratio $\psi_2^{\pm(p-1)}$ has exact order $p + 1 \ge 6 > 2$, contradiction. Hence Hilbert level lowering~\cite[Theorem~7]{FS15} lowers the levels to divisors of $\qq_2^2$ and $\qq_2^3$, respectively, and Carayol's conductor theorems~\cite{Car86,Car89} combined with exact dyadic conductors $2$ and $3$ from~(i)--(ii) force $f^{(1)} \in S_2^{\mathrm{new}}(\qq_2^2)$ and $f^{(2)} \in S_2^{\mathrm{new}}(\qq_2^3)$.
+\end{proof}
+
+\section{Complete Geometric Classification of \texorpdfstring{$S_2^{\mathrm{new}}(\qq_2^3)$}{S2new(q2 cubed)} and Proof of Theorem~\ref{thm:rigidity}}\label{sec:classification}
+
+Over the totally definite Hurwitz quaternion algebra $B = (-1, -1)_{K_7}$ (ramified precisely at $\{\infty_1, \infty_2, \infty_3, \qq_2\}$), the Hurwitz order $\OK_B$ has Eichler mass $\mathrm{Mass}(\OK_B) = \frac{1}{4}|\zeta_{K_7}(-1)|(\Nm(\qq_2) - 1) = \frac{1}{12}$~\cite{Vo21}. As shown in~\cite[\S4]{Dal26b}, $\overline{\Gamma} = \OK_B^\times / \OK_{K_7}^\times \hookrightarrow \mathrm{SO}(3)$ has exact order~$12$ (any strict enlargement contains an element $\alpha \in \OK_B^\times$ of projective order~$4$, forcing $\Trd(\alpha)^2 = 2\Nrd(\alpha) \implies \Nm_{K_7/\QQ}(2\Nrd(\alpha)) = 8 \in (\QQ^\times)^2$, impossible, or of projective order~$5$, forcing $\sqrt{5} \in K_7$, impossible since $[K_7:\QQ] = 3$ is odd), so $h(\OK_B) = 1$. With $U_1 = 1 + \PID_D$, $U_2 = 1 + 2\OK_D$ ($\PID_D = (i+j)\OK_D$), $G = \OK_D^\times / \OK_F^\times U_2$ ($|G| = 576$), and $N = U_1 / U_2$ ($|N| = 64$), the $48$-dimensional space $V = \CC[\overline{\Gamma} \backslash G]$ splits via $S_N$ ($S_N^2 = 64 S_N$) into $\im(S_N)$ ($\dim = 3 = 1 + 2$, containing constants and $S_2^{\mathrm{new}}(\qq_2^2)^{\oplus 2}$) and $\ker(S_N) = \im(64I - S_N)$ ($\dim = 45$), which by Jacquet--Langlands~\cite{Shi65,JL70}, Bushnell--Henniart~\cite{BH06}, and independent Shimizu dimension verification~\cite{Shi63} ($\dim S_2(\qq_2) = 0$, $\dim S_2(\qq_2^2) = 1$, $\dim S_2(\qq_2^3) = 7$, $\dim S_2^{\mathrm{new}}(\qq_2^3) = 5$) satisfies $\ker(S_N) \cong_{\mathbb{T}^{(2)}} S_2^{\mathrm{new}}(\qq_2^3)^{\oplus 9}$ with zero oldform leakage~\cite[Propositions~4.1--4.2]{Dal26b}.
+
+Our deterministic pure-stdlib, zero-float Python engine (\nolinkurl{scripts/k7_level_q2cubed_engine.py}) and independent PARI/GP verifier (\nolinkurl{scripts/verify_multifrey_certificates.gp}) certify both exact integer matrix annihilators in $M_{48}(\ZZ)$:
+\begin{align}
+(T_{\pp_3} - 8I)\, T_{\pp_7}\, (T_{\pp_7} - 4I)\, (64I - S_N) &= 0, \label{eq:ann-e1}\\
+(T_{\pp_3} - 4I)\, (T_{\pp_7} + 4I)\, (T_{\pp_7} - 4I)\, (64I - S_N) &= 0, \label{eq:ann-e2}
+\end{align}
+together with the exact rational spectral decomposition of $V$ across eight Hecke operators ($\pp_7$, $\pp_3$, $\pp_5$, $\pp_{13a}$, $\pp_{13b}$, $\pp_{13c}$, $\pp_{29a}$, $\pp_{41a}$) and Atkin--Lehner $W_{\qq_2}$. Remarkably, \emph{every} newform at levels $\qq_2^2$ and $\qq_2^3$ is realized by an explicit elliptic curve over $K_7$ from the Frey family (or its $(-1)$-quadratic twist):
+
+\begin{table}[ht]
+\centering
+\caption{Complete geometric classification of $S_2^{\mathrm{new}}(\qq_2^2)$ ($\dim = 1$) and $S_2^{\mathrm{new}}(\qq_2^3)$ ($\dim = 5$). All six newforms are realized by modular elliptic curves over $K_7$: Frey curves attached to the trivial solutions $(0, 1)$ and $(1, -1)$, their Galois conjugates under $\sigma \colon t_1 \mapsto t_2 \mapsto t_3 \mapsto t_1$, and the $(-1)$-quadratic twist of $E^{(1),*}_{1,1}$ (where $(1, 1)$ solves $x^7 + y^7 = 2z^n$). Split primes above $13, 29, 41$ follow PARI/GP's \texttt{idealprimedec(K7, q)} ordering; all six forms are separated bijectively by $(a_{\pp_7}; a_{\pp_{13a}}, a_{\pp_{13b}}, a_{\pp_{13c}})$ (verified in exact arithmetic in both Python and PARI/GP).}
+\label{tab:five-forms}
+\footnotesize
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+Newform & Level & Explicit Elliptic Curve $/ K_7$ & $a_{\pp_7}$ & $a_{\pp_3}$ & $a_{\pp_5}$ & $(a_{\pp_{13a}}, a_{\pp_{13b}}, a_{\pp_{13c}})$ & $a_{\pp_{29a}}$ & $a_{\pp_{41a}}$ \\
+\midrule
+$g_0$ & $\qq_2^2$ & $E^{(1),*}_{0,1} \cong_{K_7} \mathrm{BC}(196b1)$ & $-4$ & $-8$ & $-18$ & $(2, 2, 2)$ & $-6$ & $6$ \\
+\midrule
+$f_1$ & $\qq_2^3$ & $E^{(1)}_{1,-1}$ (minimized at $\pp_7$) & $-4$ & $8$ & $14$ & $(-6, -6, -6)$ & $2$ & $-2$ \\
+$f_2$ & $\qq_2^3$ & $\sigma(E^{(2),*}_{0,1})$ & $0$ & $4$ & $-2$ & $(-2, -2, 6)$ & $-2$ & $-6$ \\
+$f_3$ & $\qq_2^3$ & $E^{(2),*}_{0,1}$ & $0$ & $4$ & $-2$ & $(-2, 6, -2)$ & $6$ & $10$ \\
+$f_4$ & $\qq_2^3$ & $\sigma^2(E^{(2),*}_{0,1})$ & $0$ & $4$ & $-2$ & $(6, -2, -2)$ & $-2$ & $2$ \\
+$f_5$ & $\qq_2^3$ & $(-1)$-twist of $E^{(1),*}_{1,1}$ & $4$ & $0$ & $14$ & $(2, 2, 2)$ & $-6$ & $-10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+Part~(i) is Theorem~\ref{thm:level-lowering}(i)--(ii). For~(ii), direct conductor and \texttt{ellap} verification in PARI/GP shows that $E^{(1),*}_{0,1} \cong_{K_7} \mathrm{BC}(196b1)$ has exact conductor $\qq_2^2$, while the five explicit curves in Table~\ref{tab:five-forms} (where $E^{(1)}_{1,-1}$ minimized at $\pp_7$ has model $y^2 = x(x + b_1)(x + b_3(2 - t_3)/d_7)$) each have exact conductor $\qq_2^3$. By cubic modularity~\cite{DNS20} and Carayol~\cite{Car86}, $E^{(1),*}_{0,1}$ gives the unique newform $g_0 \in S_2^{\mathrm{new}}(\qq_2^2)$ ($\dim = 1$), and the five level-$\qq_2^3$ curves give Hecke eigenforms in $S_2^{\mathrm{new}}(\qq_2^3)$ ($\dim = 5$). Because the five Hecke eigenspaces $f_1, \dots, f_5$ are already separated pairwise by the four-tuple $(a_{\pp_7}; a_{\pp_{13a}}, a_{\pp_{13b}}, a_{\pp_{13c}})$ (certified in both Python and PARI/GP), these five elliptic curves realize $f_1, \dots, f_5$ bijectively.
+
+For~(iii), Theorem~\ref{thm:level-lowering}(iii) immediately gives $\bar{\rho}_{E^{(1),*}_{a,b}, p} \simeq \bar{\rho}_{g_0, p} = \bar{\rho}_{\mathrm{BC}(196b1), p}$ (since $\dim S_2^{\mathrm{new}}(\qq_2^2) = 1$) and $\bar{\rho}_{E^{(2),*}_{a,b}, p} \simeq \bar{\rho}_{f^{(2)}, p}$ for some $f^{(2)} \in \{f_1, \dots, f_5\}$. At $\pp_7$ (residue field $\FF_7$, $t \mapsto 2$), for every coprime pair $(a, b)$ with $7 \nmid (a + b)$, setting $s = (a + b) \bmod 7 \in \FF_7^\times$ reduces $E^{(2),*}_{a,b} \bmod \pp_7$ to $Y^2 = X(X - 4s^2)(X - s^2) \cong_{\FF_7} Y^2 = X(X - 4)(X - 1)$, which has exact point count $\#E(\FF_7) = 8$ and hence universal Frobenius trace $a_{\pp_7}(E^{(2),*}_{a,b}) = 0$ (Lean Theorem~9; GP $42/42$ pairs mod~$7$). Since $p \ge 5$ and $p \neq 7$, comparing Frobenius traces at $\pp_7$ forces $a_{\pp_7}(f^{(2)}) \equiv 0 \pmod p$, ruling out $f_1$ ($a_{\pp_7} = -4$) and $f_5$ ($a_{\pp_7} = +4$) since $p \nmid 4$. Thus $f^{(2)} \in \{f_2, f_3, f_4\}$, proving~\eqref{eq:sim-iso}.
+\end{proof}
+
+\section{Local \texorpdfstring{$\QQ_p$}{Qp} Rigidity at \texorpdfstring{$p = q$}{p = q} and Proof of Theorem~\ref{thm:divisibility}}\label{sec:elim}
+
+To eliminate a rational prime $q \nmid ab$ for \emph{every} prime exponent $p \ge 5$ ($p \neq 7$)—including the diagonal case $p = q$—we restrict to $q \in \{3, 5\}$ (where $p \ge 11$ automatically satisfies $p \neq q$) and split primes $q \equiv \pm 1 \pmod 7$ (where every prime $\pp \mid q$ of $K_7$ satisfies $K_{7, \pp} \cong \QQ_q$, i.e., $e = f = 1$).
+
+\begin{proposition}[Universal Local Trace Congruences, Including $p = q$]\label{prop:pq-local}
+Let $p \ge 5$, $p \neq 7$, be prime, and let $E, E' / K_7$ be elliptic curves with $\bar{\rho}_{E, p} \simeq \bar{\rho}_{E', p}$ such that $E'$ has good reduction at every odd prime of $K_7$, while $E$ is semistable with $p \mid v_{\pp}(\Delta_{\min}(E))$ at every odd prime $\pp$ of $K_7$. Let $\pp \nmid 2$ be an odd prime of $K_7$ of residue characteristic $q$, and assume \textbf{either} $q \neq p$, \textbf{or} $q = p$ with $K_{7, \pp} \cong \QQ_p$ ($e = f = 1$). Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item If $E$ has good reduction at $\pp$, then $p \mid \bigl(a_{\pp}(E) - a_{\pp}(E')\bigr)$.
+\item If $E$ has multiplicative reduction at $\pp$, then $p \mid \bigl(a_{\pp}(E') - (\Nm(\pp) + 1)\bigr)\bigl(a_{\pp}(E') + (\Nm(\pp) + 1)\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+When $q \neq p$ ($\pp \nmid p$), both statements are standard: in~(i), comparing traces of $\mathrm{Frob}_{\pp}$ on $\bar{\rho}_{E,p} \simeq \bar{\rho}_{E',p}$ gives $a_{\pp}(E) \equiv a_{\pp}(E') \pmod p$; in~(ii), since $p \mid v_{\pp}(\Delta_{\min}(E))$, $\bar{\rho}_{E,p}|_{G_{K_{7,\pp}}}$ is unramified with $\mathrm{Frob}_{\pp}$-eigenvalues $\{\varepsilon \Nm(\pp), \varepsilon\}$ for some $\varepsilon \in \{\pm 1\}$, giving $a_{\pp}(E') \equiv \pm(\Nm(\pp) + 1) \pmod p$.
+
+Assume now that $q = p \ge 5$ and $K_{7,\pp} \cong \QQ_p$ (so $\Nm(\pp) = p$). Restricting $\bar{\rho}_{E,p} \simeq \bar{\rho}_{E',p}$ to $G_{\QQ_p}$ gives three cases via Serre~\cite[\S1.11--1.12, Props.~11--12]{Ser72} and Tate's $p$-adic uniformization~\cite[Ch.~V, Thm.~5.3]{Sil94}:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Case 1: $E$ has good ordinary reduction at $\pp$ ($p \nmid a_{\pp}(E)$).} Then $\bar{\rho}_{E, p}|_{G_{\QQ_p}} \sim \bigl(\begin{smallmatrix} \chi_p \lambda(u)^{-1} & * \\ 0 & \lambda(u) \end{smallmatrix}\bigr)$, where $\lambda(u)$ is the unramified character sending arithmetic $\mathrm{Frob}_p \mapsto u \equiv a_{\pp}(E) \pmod p$. In particular, $\bar{\rho}_{E,p}|_{I_p}^{\mathrm{ss}} \simeq \chi_p|_{I_p} \oplus 1$ has a trivial $I_p$-constituent, so $E'$ cannot be supersingular (supersingular reduction over $\QQ_p$ makes $\bar{\rho}_{E',p}|_{I_p}$ irreducible over $\FF_p$ with $\overline{\FF}_p$-semisimplification $\psi_2 \oplus \psi_2^p$, where the level-$2$ fundamental character $\psi_2$ has exact order $p^2 - 1$~\cite[Prop.~12]{Ser72}). Hence $E'$ is also ordinary with unramified constituent $\lambda(u')$, $u' \equiv a_{\pp}(E') \pmod p$. Since $p \ge 5$, $\chi_p|_{I_p} \neq 1$, so the unramified Jordan--H\"older constituent of $\bar{\rho}|_{G_{\QQ_p}}$ is uniquely determined; comparing its $\mathrm{Frob}_p$-eigenvalues gives $a_{\pp}(E) \equiv a_{\pp}(E') \pmod p$.
+\item \emph{Case 2: $E$ has good supersingular reduction at $\pp$ ($p \mid a_{\pp}(E)$).} Then $\bar{\rho}_{E, p}|_{I_p}$ is $\FF_p$-irreducible with $\overline{\FF}_p$-semisimplification $\psi_2 \oplus \psi_2^p$, forcing the same for $\bar{\rho}_{E', p}|_{I_p}$ and hence $E'$ supersingular ($p \mid a_{\pp}(E')$), giving $a_{\pp}(E) \equiv 0 \equiv a_{\pp}(E') \pmod p$.
+\item \emph{Case 3: $E$ has multiplicative reduction at $\pp$.} By Tate uniformization $E(\overline{\QQ}_p) \cong \overline{\QQ}_p^\times / q_E^{\ZZ}$, we have $\bar{\rho}_{E, p}|_{G_{\QQ_p}} \sim \bigl(\begin{smallmatrix} \varepsilon \chi_p & * \\ 0 & \varepsilon \end{smallmatrix}\bigr)$ where $\varepsilon : G_{\QQ_p} \to \{\pm 1\}$ is unramified ($\varepsilon(\mathrm{Frob}_p) = +1$ split, $-1$ non-split). Since $\varepsilon|_{I_p} = 1$, $\bar{\rho}_{E, p}|_{I_p}^{\mathrm{ss}} \simeq \chi_p|_{I_p} \oplus 1$, forcing $E'$ ordinary. Comparing $\mathrm{Frob}_p$-eigenvalues on the unique unramified Jordan--H\"older constituent yields $a_{\pp}(E') \equiv \varepsilon(\mathrm{Frob}_p) = \pm 1 \equiv \pm(p + 1) \pmod p$, i.e., $p \mid (a_{\pp}(E') - (p + 1))(a_{\pp}(E') + (p + 1))$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:divisibility}]
+Let $(a, b, c)$ be a nontrivial primitive solution to $x^7 + y^7 = z^n$ ($n \ge 2$). By~\cite{BCDF25} and~\cite{Dal26b}, $4 \mid ab$ and $7 \nmid (a + b)$. Since $n = 2, 3$ are excluded by Darmon--Merel~\cite{DM97} and $n = 7$ by Lam\'e~\cite{Lam39}, $n$ is divisible by some prime $p \ge 5$, $p \neq 7$ (and by some prime $p \ge 11$ once we also invoke Dahmen--Siksek~\cite{DS14} for $n = 5$). Replacing $c$ by $c^{n/p}$ yields a nontrivial primitive solution to $a^7 + b^7 = c^p$, to which Theorem~\ref{thm:rigidity} applies.
+
+\emph{Proof of $12 \mid ab$ (part~(i), no~\cite{DS14} needed):} Suppose $3 \nmid ab$. By exact $\FF_{27}$ point counting across all eight nonzero pairs mod~$3$ (Lean Theorem~10; GP $8/8$), $3 \nmid \Phi_7(a, b)$ universally; if $a \equiv b \pmod 3$, $E^{(2),*}_{a,b}$ has good reduction at $\pp_3$ with $a_{\pp_3}(E^{(2),*}_{a,b}) = -4$, while if $3 \mid (a + b)$, $E^{(2),*}_{a,b}$ has multiplicative reduction at $\pp_3$ ($\Nm(\pp_3) = 27$). Since $p \ge 5 \neq 3$, Proposition~\ref{prop:pq-local} and the exact integer annihilator~\eqref{eq:ann-e2} yield $a_{\pp_3}(f^{(2)}) \equiv 4 \pmod p$ together with $a_{\pp_3}(f^{(2)}) \equiv -4$ or $\pm 28 \pmod p$, forcing $p \mid 8, 24$, or $32$ (Lean Theorem~11), impossible for every prime $p \ge 5$. Hence $3 \mid ab$, giving $12 \mid ab$.
+
+\emph{Proof of $60 \mid ab$ (part~(i)):} Assume $p \ge 11$ (using~\cite{DS14} for $n = 5$) and suppose $5 \nmid ab$. Over $\FF_{125} = \FF_5[t]/(t^3 + t^2 - 2t - 1)$, $5 \nmid \Phi_7(a, b)$ universally (so $E^{(1),*}_{a,b}$ has good reduction at $\pp_5$), $a_{\pp_5}(E^{(1),*}_{0,1}) = -18$, and across all four nonzero ratios $r = a/b \in \{1, 2, 3, 4\} \subset \FF_5^\times$ we obtain $a_{\pp_5}(E^{(1),*}_{r, 1}) \in \{14, 18, 18, -14\}$, whose differences from $-18$ are $\{32, 36, 36, 4\}$ (Lean Theorem~12; GP $24/24$ pairs mod~$5$). By Proposition~\ref{prop:pq-local} ($p \ge 11 \neq 5$), $p$ must divide $32$, $36$, or $4$, impossible. Hence $5 \mid ab$ and $60 \mid ab$.
+
+\emph{Split-prime elimination (parts~(i)--(iii)):} Let $q \equiv \pm 1 \pmod 7$ be any split prime, with $(q) = \pp_1 \pp_2 \pp_3$ corresponding to the three roots of $t^3 + t^2 - 2t - 1 \equiv 0 \pmod q$, so $K_{7,\pp_j} \cong \QQ_q$. Suppose $q \nmid ab$, and set $r \equiv a b^{-1} \in \FF_q^\times$. By homogeneity of degree~$2$ and $(a, b)$-symmetry, $E^{(i),*}_{a, b} \bmod \pp_j \cong_{\FF_q} E^{(i),*}_{r, 1} \bmod \pp_j \cong_{\FF_q} E^{(i),*}_{r^{-1}, 1} \bmod \pp_j$ (explicitly cross-checked on all $42$ ratios at $q = 43$ in PARI/GP). For each $j \in \{1, 2, 3\}$ and each curve $E^{(i),*}$ ($i = 1, 2$), define the exact integer local bound $d^{(i)}_j(r, \sigma)$ to be $|a_{\pp_j}(E^{(i),*}_{r,1}) - a_{\pp_j}(E^{(i),\prime})|$ if $E^{(i),*}_{r,1}$ is good at $\pp_j$ (where $E^{(1),\prime} = E^{(1),*}_{0,1}$ and $E^{(2),\prime} = \sigma(E^{(2),*}_{0,1})$), and $|a_{\pp_j}(E^{(i),\prime}) - (q + 1)| \cdot |a_{\pp_j}(E^{(i),\prime}) + (q + 1)|$ if $E^{(i),*}_{r,1}$ is multiplicative at $\pp_j$ (occurring iff $g_1 g_2 g_3 \equiv 0$ for $E^{(1),*}$ or $g_0 g_1 g_2 \equiv 0$ for $E^{(2),*}$ modulo $\pp_j$). By Theorem~\ref{thm:rigidity}(iii) and Proposition~\ref{prop:pq-local} (valid for \emph{all} primes $p \ge 5, p \neq 7$, \emph{including} $p = q$ since $K_{7,\pp_j} \cong \QQ_q$!), any surviving prime exponent $p$ must divide
+\[
+B_q(r) \coloneqq \mathrm{lcm}_{\sigma \in \mathrm{Gal}(K_7/\QQ)} \gcd\Bigl(
+  \gcd_{j=1}^3 d^{(1)}_j(r), \;
+  \gcd_{j=1}^3 d^{(2)}_j(r, \sigma)
+\Bigr).
+\]
+(For the single-curve $E^{(2),*}$ tier, omit the first inner $\gcd$.) Whenever $B_q(r)$ is a nonzero $\{2, 3, 5, 7\}$-smooth integer (resp.\ $\{2, 3, 7\}$-smooth when excluding~\cite{DS14}) for every $r \in \FF_q^\times$, no prime $p \ge 11$ (resp.\ $p \ge 5, p \neq 7$) can divide $B_q(r)$, forcing $q \mid ab$ for \emph{every} integer $n \ge 2$!
+
+At $q = 43$, this verification is formally kernel-checked across all $42$ ratios and all $3$ shifts using $E^{(2),*}$ alone in Lean Theorem~13 ($\{2, 3, 7\}$-smooth, proving $43 \mid ab$ without $E^{(1),*}$ or~\cite{DS14} in our elimination). An exhaustive discovery scan over all $1{,}707$ split primes $q \equiv \pm 1 \pmod 7$ with $q \le 50{,}000$ identified the $187$ split primes below (with zero additional hits in $(21{,}841, 50{,}000]$), and our standalone PARI/GP verifier (\nolinkurl{scripts/verify_multifrey_certificates.gp}, under one minute on one core) independently certifies all $187$ listed split primes (together with $q = 3, 5$):
+\begin{itemize}[leftmargin=1.5em]
+\item $12$ split primes (plus $q = 3$: $13$ odd primes, all $\equiv 3 \pmod 4$) via $E^{(2),*}$ alone with $\{2, 3, 5, 7\}$-smooth $B_q(r)$ (using~\cite{DS14} for $n = 5$ on the $10$ primes $71$, $127$, $139$, $211$, $307$, $587$, $631$, $643$, $839$, $1051$; the three primes $127$, $211$, $643$ lose their $n = 5$ dependence once paired with $E^{(1),*}$), yielding $M_{13} = 730{,}245{,}021{,}768{,}371{,}211{,}408{,}407{,}394{,}732$;
+\item $17$ split primes (plus $q = 3$: $18$ odd primes) via $(E^{(1),*}, E^{(2),*})$ with $\{2, 3, 7\}$-smooth $B_q(r)$ (no~\cite{DS14} needed in our elimination), giving the $42$-digit modulus
+\[
+M_{18} = 526{,}069{,}166{,}887{,}438{,}099{,}559{,}427{,}723{,}662{,}695{,}599{,}923{,}316;
+\]
+\item $187$ split primes $\le 21{,}841$ (plus $q \in \{3, 5\}$: $189$ odd primes; Table~\ref{tab:primes}) via $(E^{(1),*}, E^{(2),*})$ with $\{2, 3, 5, 7\}$-smooth $B_q(r)$, yielding the $638$-digit modulus $M_{189} = 4 \prod_{q \in \mathcal{S}_{189}} q > 7.3452 \times 10^{637}$.
+\end{itemize}
+(Note why $E^{(2),*}$ alone captures only primes $q \equiv 3 \pmod 4$: $E^{(2),*}_{1,1}$ is $2$-isogenous over $K_7$, via quotient by $(t^2, 0)$, to the $(-1)$-quadratic twist of $\sigma^2(E^{(2),*}_{0,1})$, so for $q \equiv 1 \pmod 4$ the ratio $r = 1$ matches $\sigma^2(E^{(2),*}_{0,1})$ identically on $E^{(2),*}$; pairing with $E^{(1),*}$ breaks $r = 1$ immediately since $E^{(1),*}_{1,1} \not\simeq \mathrm{BC}(196b1)$!)
+
+Finally, for part~(iv), let $M = M_{189} \ge 13$. Since $M \mid ab$ and $ab \neq 0$, $|ab| \ge M$, whence $\max(|a|, |b|)^2 \ge |a|\cdot|b| \ge M$ (and strict inequality holds since $3 \parallel M_{189}$ is non-square). For $|c|^n = |a^7 + b^7|$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $ab > 0$, then $|a^7 + b^7|^2 = (|a|^7 + |b|^7)^2 = (|a|^7 - |b|^7)^2 + 4|ab|^7 \ge 4|ab| \cdot |ab|^6 \ge 52 |ab|^6 > (7|ab|^3)^2$, so $|a^7 + b^7| > 7|ab|^3 \ge 7 M^3$.
+\item If $ab < 0$, set $u = -ab > 0$. Since $a^7 + b^7 \neq 0$, we have $|a + b| \ge 1$, and the pure sum-of-squares identity
+\[
+\Phi_7(a, b) - 7 u^3 = (a^3 + b^3)^2 + u(a^2 - b^2)^2 + u^2(a + b)^2 \ge 0
+\]
+gives $|a^7 + b^7| = |a + b|\,\Phi_7(a, b) \ge 7 u^3 = 7|ab|^3 \ge 7 M^3$.
+\end{itemize}
+All three inequalities are formally verified over $\ZZ$ in Lean Theorem~14, and PARI/GP certifies $\lfloor\sqrt{M_{189}}\rfloor = 8.5704\ldots \times 10^{318}$ ($319$ digits) and $7 M_{189}^3 = 2.7740\ldots \times 10^{1914}$ ($1{,}915$ digits).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{All $189$ certified odd primes $q \in \mathcal{S}_{189}$ dividing $ab$ for every nontrivial primitive solution to $x^7 + y^7 = z^n$ ($n \ge 2$). Boldface marks the $13$ single-curve $E^{(2),*}$-only primes; underlined entries mark the $18$ Dahmen--Siksek-free primes ($n = 5$ covered directly). Complete JSON data in \nolinkurl{certificates/certified_primes_189.json}.}
+\label{tab:primes}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+\underline{\textbf{3}} & 5 & \underline{41} & \underline{\textbf{43}} & \textbf{71} & \underline{\textbf{83}} & \underline{97} & \underline{113} & \underline{\textbf{127}} & \textbf{139} & \underline{167} & \underline{\textbf{211}} & 223 \\
+\underline{239} & \underline{281} & \textbf{307} & 337 & \underline{349} & \underline{379} & \underline{433} & 449 & \underline{503} & 547 & \textbf{587} & 601 & 617 \\
+\textbf{631} & \underline{\textbf{643}} & 659 & 673 & 727 & 743 & 769 & 811 & 827 & \textbf{839} & 883 & 937 & 953 \\
+967 & 1021 & 1049 & \textbf{1051} & 1063 & 1091 & 1093 & 1163 & 1217 & 1231 & 1373 & 1399 & 1427 \\
+1429 & 1471 & 1483 & 1511 & 1567 & 1583 & 1637 & 1667 & 1709 & 1723 & 1777 & 1847 & 1861 \\
+1877 & 1889 & 1933 & 1987 & 2017 & 2029 & 2087 & \underline{2099} & 2141 & 2143 & 2213 & 2239 & 2267 \\
+2281 & 2309 & 2311 & \underline{2339} & 2351 & 2381 & 2423 & 2437 & 2477 & 2633 & 2687 & 2729 & 2731 \\
+2843 & 2857 & 2897 & 2939 & 2953 & 2969 & 3011 & 3023 & 3109 & 3121 & 3191 & 3221 & 3319 \\
+3347 & 3359 & 3361 & 3457 & 3571 & 3739 & 3767 & 3863 & 3877 & 4003 & 4019 & 4157 & 4201 \\
+4229 & 4339 & 4481 & 4493 & 4523 & 4691 & 4759 & 4787 & 4871 & 5081 & 5153 & 5167 & 5417 \\
+5419 & 5503 & 5557 & 5657 & 6091 & 6131 & 6173 & 6229 & 6299 & 6427 & 6481 & 6581 & 6637 \\
+6733 & 6763 & 6833 & 6971 & 7001 & 7237 & 7253 & 7309 & 7393 & 7433 & 7687 & 7699 & 7853 \\
+7951 & 8581 & 8597 & 8807 & 8849 & 9479 & 9533 & 9743 & 9787 & 10163 & 10177 & 10193 & 10639 \\
+10739 & 10891 & 11173 & 11689 & 12251 & 12433 & 12473 & 12601 & 12781 & 12907 & 12923 & 13063 & 14057 \\
+15373 & 17389 & 17851 & 19237 & 19447 & 20509 & 21841 & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Reproducibility Boundary}\label{sec:verification}
+
+Table~\ref{tab:boundary} documents the exact trust boundary across our zero-dependency Lean~4.35.0 formalization, pure-stdlib zero-float Python engine, independent PARI/GP verifier, and cited literature.
+
+\begin{table}[ht]
+\centering
+\caption{Exact verification boundary across Lean~4.35.0, Python, PARI/GP, and cited peer-reviewed literature.}
+\label{tab:boundary}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.44\textwidth} @{}}
+\toprule
+Layer & Artifacts & Verified Scope \\
+\midrule
+\textbf{Lean~4.35.0} (zero external imports, $14$ theorems, \texttt{-DwarningAsError=true}, $0$ warnings, standard core axioms only) & \nolinkurl{lean/BealX7Y7ZnMultiFrey.lean}, \nolinkurl{lean/verify_lean.sh} &
+$\OK_{K_7}$ arithmetic, both unit syzygies ($E^{(1),*}, E^{(2),*}$), explicit unit inverses, $d_7(t^2+2t-1)^2 = -7$, $\Phi_7 = g_1 g_2 g_3$; universal Tate Step~5 for $E^{(1),*}_{4u,2v+1}$ ($4 \parallel b_6'$, Kodaira~$\mathrm{IV}$) and Step~4 for $E^{(2),*}_{4u,2v+1}$ ($2 \parallel a_4'$, Kodaira~$\mathrm{III}$); universal $2\times 2$ integral-domain dihedral local irreducibility and fixed-space vanishing (Lemma~\ref{lem:dihedral}); $|\SL_2(\FF_3)| = 24$ with no index-$2$ subgroup and inertia forcing ($|\Phi| = 24$ and $|\Phi| = 3$); prime conditions for $p \ge 5, p \neq 7$; exact $\FF_7$, $\FF_{27}$, $\FF_{125}$, and $\FF_{43}$ trace proofs ($12 \mid ab$, $60 \mid ab$, $43 \mid ab$); algebraic sum-of-squares proof of $|ab| \ge M$, $\max(|a|,|b|)^2 \ge M$, and $|a^7+b^7| \ge 7 M^3$. \\
+\addlinespace[4pt]
+\textbf{Exact Integer Python} (pure stdlib, $0$ floats, $0$ \texttt{assert}s, $0$ \texttt{numpy}/\texttt{math}, deterministic JSON, $6$ tamper controls) & \nolinkurl{scripts/k7_level_q2cubed_engine.py}, \nolinkurl{scripts/run_tamper_tests.py} &
+Pure-integer Hurwitz quaternion algebra construction of $48\times 48$ matrices $S_N$, $W_{\qq_2}$, and $8$ Hecke operators; exact symmetry, pairwise commutation, both exact annihilators~\eqref{eq:ann-e1}--\eqref{eq:ann-e2} in $M_{48}(\ZZ)$, exact \texttt{Fraction} nullspace decomposition of Table~\ref{tab:five-forms}; AST audit + $4$ Python and $2$ mandatory PARI/GP live negative controls. \\
+\addlinespace[4pt]
+\textbf{PARI/GP} (independent $8$-part replay + $2$ tamper modes) & \nolinkurl{scripts/verify_multifrey_certificates.gp} &
+$K_7$ ($h^+ = 1$); both unit syzygies; $128/128$ mod-$32$ Kodaira~$\mathrm{IV}$/$\mathrm{III}$, $32/32$ mod-$16$ $\SL_2(\FF_3)$ resolvents, $M_{4u,v} \equiv M_{0,1} \pmod 4$; geometric identification of all $5$ level-$\qq_2^3$ forms + $\mathrm{BC}(196b1)$; Shimizu dimensions, exact $\ZZ[Z]$ \texttt{charpoly}, and both annihilators in $M_{48}(\ZZ)$; $42/42$ $\pp_7$, $8/8$ $\pp_3$, $24/24$ $\pp_5$, $r \leftrightarrow r^{-1}$ check at $q=43$, and all $187/187$ split primes ($M_{189}$ $638$ digits, height bounds $319$ / $1{,}915$ digits). \\
+\addlinespace[4pt]
+\textbf{Cited literature} (not re-proved in Lean) & \cite{Lam39,Shi63,Shi65,Ogg67,ST68,JL70,Ser72,Ray74,Tat75,Ser79,Car86,Car89,Kra90,Sil94,DM97,BH06,DS14,FS15,DNS20,Vo21,BCDF25,Dal26b} &
+Tate's algorithm and Ogg's formula; Serre--Tate / Kraus inertia and tame conjugation; Raynaud finite flat group schemes; Serre's $\QQ_p$ local mod-$p$ classification and Tate uniformization; cubic modularity (Derickx--Najman--Siksek); Hilbert level lowering (Freitas--Siksek Theorem~7); Carayol's conductor theorems; Jacquet--Langlands, Bushnell--Henniart, and Shimizu's dimension formula; Darmon--Merel ($n=2,3$), Dahmen--Siksek ($n=5$), Lam\'e ($n=7$); BCDF ($2 \mid ab, 7 \nmid a+b$) and~\cite{Dal26b} ($4 \mid ab$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BCDF19}
+N.~Billerey, I.~Chen, L.~Dieulefait, and N.~Freitas,
+\emph{A multi-Frey approach to Fermat equations of signature $(r, r, p)$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), no.~12, 8651--8677.
+
+\bibitem{BCDF25}
+N.~Billerey, I.~Chen, L.~Dieulefait, and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, II},
+Math.\ Comp.\ \textbf{94} (2025), 1977--2003 (arXiv:2308.07062).
+
+\bibitem{BH06}
+C.~J.~Bushnell and G.~Henniart,
+\emph{The Local Langlands Conjecture for $\mathrm{GL}(2)$},
+Grundlehren der mathematischen Wissenschaften, vol.~335, Springer-Verlag, Berlin, 2006.
+
+\bibitem{Car86}
+H.~Carayol,
+\emph{Sur les repr\'esentations $\ell$-adiques associ\'ees aux formes modulaires de Hilbert},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{19} (1986), no.~3, 409--468.
+
+\bibitem{Car89}
+H.~Carayol,
+\emph{Sur les repr\'esentations galoisiennes modulo $\ell$ attach\'ees aux formes modulaires},
+Duke Math.\ J.\ \textbf{59} (1989), no.~3, 785--801.
+
+\bibitem{DS14}
+S.~R.~Dahmen and S.~Siksek,
+\emph{Perfect powers expressible as sums of two fifth or seventh powers},
+Acta Arith.\ \textbf{164} (2014), no.~1, 65--100.
+
+\bibitem{Dal26a}
+B.~Daley,
+\emph{Sharp support-dependent exponent bounds for the Beal conjecture and unconditional prime forcing on $x^7 + y^7 = z^p$},
+repository \nolinkurl{https://github.com/brian-egra/beal-darmon-universal-2026} (commit \texttt{2731d7f}), December 2026.
+
+\bibitem{Dal26b}
+B.~Daley,
+\emph{Unconditional elimination of $2 \parallel ab$ in the generalized Fermat equation $x^7 + y^7 = z^n$},
+repository \nolinkurl{https://github.com/brian-egra/beal-x7y7zn-4divab-2026} (commit \texttt{a4999d0}), December 2026.
+
+\bibitem{DM97}
+H.~Darmon and L.~Merel,
+\emph{Winding quotients and some variants of Fermat's Last Theorem},
+J.\ Reine Angew.\ Math.\ \textbf{490} (1997), 81--100.
+
+\bibitem{DNS20}
+M.~Derickx, F.~Najman, and S.~Siksek,
+\emph{Elliptic curves over totally real cubic fields are modular},
+Algebra Number Theory \textbf{14} (2020), no.~7, 1791--1800.
+
+\bibitem{Fre15}
+N.~Freitas,
+\emph{Recipes to Fermat-type equations of the form $x^r + y^r = C z^p$},
+Math.\ Z.\ \textbf{279} (2015), no.~3--4, 605--639.
+
+\bibitem{FS15}
+N.~Freitas and S.~Siksek,
+\emph{The asymptotic Fermat's Last Theorem for five-sixths of real quadratic fields},
+Compos.\ Math.\ \textbf{151} (2015), no.~8, 1395--1415.
+
+\bibitem{JL70}
+H.~Jacquet and R.~P.~Langlands,
+\emph{Automorphic Forms on $\mathrm{GL}(2)$},
+Lecture Notes in Mathematics, vol.~114, Springer-Verlag, Berlin, 1970.
+
+\bibitem{Kra90}
+A.~Kraus,
+\emph{Sur le d\'efaut de semi-stabilit\'e des courbes elliptiques \`a r\'eduction additive},
+Manuscripta Math.\ \textbf{69} (1990), 353--385.
+
+\bibitem{Lam39}
+G.~Lam\'e,
+\emph{M\'emoire sur le dernier th\'eor\`eme de Fermat},
+C.\ R.\ Acad.\ Sci.\ Paris \textbf{9} (1839), 45--46.
+
+\bibitem{Ogg67}
+A.~P.~Ogg,
+\emph{Elliptic curves and wild ramification},
+Amer.\ J.\ Math.\ \textbf{89} (1967), no.~1, 1--21.
+
+\bibitem{Ray74}
+M.~Raynaud,
+\emph{Sch\'emas en groupes de type $(p, \dots, p)$},
+Bull.\ Soc.\ Math.\ France \textbf{102} (1974), 241--280.
+
+\bibitem{Ser72}
+J.-P.~Serre,
+\emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques},
+Invent.\ Math.\ \textbf{15} (1972), no.~4, 259--331.
+
+\bibitem{Ser79}
+J.-P.~Serre,
+\emph{Local Fields},
+Graduate Texts in Mathematics, vol.~67, Springer-Verlag, New York, 1979.
+
+\bibitem{ST68}
+J.-P.~Serre and J.~Tate,
+\emph{Good reduction of abelian varieties},
+Ann.\ of Math.\ (2) \textbf{88} (1968), no.~3, 492--517.
+
+\bibitem{Shi63}
+H.~Shimizu,
+\emph{On discontinuous groups operating on the product of the upper half planes},
+Ann.\ of Math.\ (2) \textbf{77} (1963), no.~1, 33--71.
+
+\bibitem{Shi65}
+H.~Shimizu,
+\emph{On zeta functions of quaternion algebras},
+Ann.\ of Math.\ (2) \textbf{81} (1965), no.~1, 166--193.
+
+\bibitem{Sil94}
+J.~H.~Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics, vol.~151, Springer-Verlag, New York, 1994.
+
+\bibitem{Tat75}
+J.~Tate,
+\emph{Algorithm for determining the type of a singular fiber in an elliptic pencil},
+in \emph{Modular Functions of One Variable IV} (Antwerp, 1972), Lecture Notes in Mathematics, vol.~476, Springer-Verlag, Berlin, 1975, pp.~33--52.
+
+\bibitem{Vo21}
+J.~Voight,
+\emph{Quaternion Algebras},
+Graduate Texts in Mathematics, vol.~288, Springer, Cham, 2021.
+
+\end{thebibliography}
+
+\end{document}

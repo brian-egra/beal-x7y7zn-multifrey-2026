@@ -1,0 +1,10 @@
+=== INDEPENDENT PARI/GP EXACT CERTIFICATE (x^7 + y^7 = z^n, MULTI-FREY E^(1),* + E^(2),*) ===
+[1/8] K7 verified: disc=49, h=1, h^+=1.
+[2/8] BOTH global unit syzygies verified (Nm=1 for b1,b2,b3,t+2; d7*(t^2+2t-1)^2 = -7).
+[3/8] Universal dyadic reduction verified: 128/128 mod-32 E1*(IV,f=2) & E2*(III,f=3); 32/32 mod-16 SL2(F3); M_{4u,v}==M_{0,1} (mod 4), M_{8,1}==M_{0,1} (mod 8).
+[4/8] All 5 newforms in S_2^{new}(q2^3) + unique BC(196b1) in S_2^{new}(q2^2) geometrically identified & separated.
+[5/8] Shimizu dimensions (dim S2(q2^2)=1, dim S2^{new}(q2^3)=5) + 48x48 charpolys + BOTH exact integer annihilators verified.
+[6/8] Local trace certificates verified: 42/42 p_7 (a=0), 8/8 p_3 (3|ab -> 12|ab), 24/24 p_5 (5|ab -> 60|ab).
+[7/8] Split-prime certificates verified: 12/12 E2*-only (+q=3 -> 13), 17/17 DS14-free (+q=3 -> 18), 187/187 full (+q=3,5 -> 189 primes, M189 has 638 digits!).
+[8/8] Exact integer lower bounds verified: |ab| >= M_189 (638 digits), max(|a|,|b|) > 8.570e318 (319 digits), |z|^n >= 7*M_189^3 > 2.774e1914 (1915 digits).
+ALL_MULTIFREY_GP_CERTIFICATES_VERIFIED
